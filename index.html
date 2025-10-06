@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Yolk | Artisanal Scotch Eggs</title>
+    <meta name="description" content="Premium handmade Scotch eggs with gourmet ingredients">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="s3.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Base Styles ===== */
+:root {
+    --primary-color: #FF8C42;
+    --secondary-color: #2E4057;
+    --accent-color: #F7B32B;
+    --dark-color: #1A1A1A;
+    --light-color: #F5F5F5;
+    --text-color: #333333;
+    --white: #FFFFFF;
+    --black: #000000;
+    --success-color: #4CAF50;
+    --error-color: #F44336;
+    
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Playfair Display', serif;
+    
+    --spacing-unit: 1rem;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-secondary);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-unit);
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.primary-btn:hover {
+    background-color: #e07d32;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-color);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.gold {
+    color: var(--accent-color);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ===== Header Styles ===== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 1rem 0;
+    transition: var(--transition);
+}
+
+.main-header.scrolled {
+    padding: 0.5rem 0;
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.primary-navigation ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.primary-navigation a {
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.primary-navigation a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.primary-navigation a:hover::after {
+    width: 100%;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.cta-button:hover {
+    background-color: #e07d32;
+    transform: translateY(-2px);
+}
+
+.mobile-nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('s3.jpg') no-repeat center center/cover;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.hero .subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* ===== Menu Section ===== */
+.menu-section {
+    padding: 5rem 0;
+    background-color: var(--light-color);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.menu-item {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item-image {
+    height: 250px;
+    overflow: hidden;
+}
+
+.menu-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.menu-item:hover .menu-item-image img {
+    transform: scale(1.05);
+}
+
+.menu-item-content {
+    padding: 1.5rem;
+}
+
+.menu-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.price {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.description {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.add-to-cart {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.8rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-to-cart:hover {
+    background-color: #e07d32;
+}
+
+/* ===== About Section ===== */
+.about-section {
+    padding: 5rem 0;
+}
+
+.about-section .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.stat {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--light-color);
+    border-radius: var(--border-radius);
+}
+
+.number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.about-image {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== Testimonials Section ===== */
+.testimonials-section {
+    padding: 5rem 0;
+    background-color: var(--light-color);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.testimonial {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.rating {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.testimonial-text::before,
+.testimonial-text::after {
+    content: '"';
+    font-size: 2rem;
+    color: var(--primary-color);
+    opacity: 0.3;
+    position: absolute;
+}
+
+.testimonial-text::before {
+    top: -15px;
+    left: -10px;
+}
+
+.testimonial-text::after {
+    bottom: -25px;
+    right: -10px;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.customer img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.customer span {
+    font-weight: 500;
+}
+
+/* ===== Contact Section ===== */
+.contact-section {
+    padding: 5rem 0;
+}
+
+.contact-section .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-form {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-family: inherit;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#order-summary {
+    background-color: var(--light-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    min-height: 100px;
+    margin-bottom: 1rem;
+}
+
+.empty-order {
+    color: var(--text-color);
+    opacity: 0.6;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.total {
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-align: right;
+}
+
+.submit-order {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.submit-order:hover {
+    background-color: #e07d32;
+}
+
+.contact-info {
+    padding: 2rem;
+}
+
+.contact-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-item i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    width: 30px;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* ===== Footer ===== */
+.main-footer {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 4rem 0 0;
+}
+
+.footer-logo {
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.footer-logo p {
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-newsletter h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.footer-links h4::after,
+.footer-contact h4::after,
+.footer-newsletter h4::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+.footer-contact p {
+    margin-bottom: 0.8rem;
+    opacity: 0.8;
+}
+
+.footer-newsletter input {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+}
+
+.footer-newsletter button {
+    width: 100%;
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    padding: 0.8rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.footer-newsletter button:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.copyright {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* ===== Shopping Cart Sidebar ===== */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: var(--white);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1100;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.close-cart:hover {
+    color: var(--primary-color);
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-img {
+    width: 70px;
+    height: 70px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.cart-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-title {
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.cart-item-price {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.cart-item-remove {
+    color: var(--error-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.cart-total {
+    padding: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.cart-total p {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.checkout-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.checkout-btn:hover {
+    background-color: #e07d32;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== Responsive Styles ===== */
+@media (max-width: 992px) {
+    .about-section .container,
+    .contact-section .container {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-image {
+        order: -1;
+    }
+    
+    .contact-info {
+        padding: 2rem 0;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .primary-navigation {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: var(--transition);
+        z-index: 999;
+    }
+    
+    .primary-navigation[data-visible="true"] {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .primary-navigation ul {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .mobile-nav-toggle {
+        display: block;
+    }
+    
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .hero .subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .cart-sidebar {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Animation Keyframes ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="gold">Golden</span>Yolk
+                </a>
+            </div>
+            
+            <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+                <span class="sr-only">Menu</span>
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="primary-navigation" id="primary-navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact" class="cta-button">Order Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Artisanal Scotch Eggs</h1>
+                <p class="subtitle">Handcrafted with premium ingredients for the perfect bite</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn primary-btn">View Menu</a>
+                    <a href="#contact" class="btn secondary-btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Signature Scotch Eggs</h2>
+            <p class="section-subtitle">All served with house-made dipping sauces</p>
+            
+            <div class="menu-grid">
+                <!-- Menu Item 1 -->
+                <article class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="s2.jpg" alt="Classic Scotch Egg" loading="lazy">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>The Classic</h3>
+                        <p class="price">1,500 FCFA</p>
+                        <p class="description">Free-range egg wrapped in premium sausage meat, coated with golden breadcrumbs</p>
+                        <button class="add-to-cart" data-item="The Classic" data-price="1500">Add to Order</button>
+                    </div>
+                </article>
+                
+                <!-- Menu Item 2 -->
+                <article class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="s1.jpg" alt="Spicy Scotch Egg" loading="lazy">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Spicy Delight</h3>
+                        <p class="price">1,800 FCFA</p>
+                        <p class="description">Our classic with a kick of African spices and chili-infused sausage</p>
+                        <button class="add-to-cart" data-item="Spicy Delight" data-price="1800">Add to Order</button>
+                    </div>
+                </article>
+                
+                <!-- Menu Item 3 -->
+                <article class="menu-item">
+                    <div class="menu-item-image">
+                        <img src="s3.jpg" alt="Vegan Scotch Egg" loading="lazy">
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Plant-Based</h3>
+                        <p class="price">2,000 FCFA</p>
+                        <p class="description">Vegan-friendly with spiced lentil-wrapped mushroom center</p>
+                        <button class="add-to-cart" data-item="Plant-Based" data-price="2000">Add to Order</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Our Story</h2>
+                <p>Founded in 2023, Golden Yolk began as a passion project between two friends who believed Scotch eggs could be elevated to gourmet status. We source ingredients locally whenever possible and handcraft each egg with care.</p>
+                <p>What makes us different is our attention to detail - from the perfectly runny yolk to our signature spice blends that pay homage to West African flavors.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="number">500+</span>
+                        <span class="label">Happy Customers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">3</span>
+                        <span class="label">Signature Varieties</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">100%</span>
+                        <span class="label">Handmade</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="s6.jpg" alt="Chef preparing Scotch eggs" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The best Scotch eggs I've ever had! The Spicy Delight is perfectly balanced with just the right amount of heat."</p>
+                    <div class="customer">
+                        <img src="IMG-20250322-WA0044.jpg" alt="Archimedes" loading="lazy">
+                        <span>Archimedes</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"As a vegetarian, I was thrilled to find the Plant-Based option. The texture and flavor are incredible!"</p>
+                    <div class="customer">
+                        <img src="6d8c77382b784672a5c6ba72170b0436.jpg" alt="Celine D." loading="lazy">
+                        <span>Celine D.</span>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"I order these weekly for my office. They're always perfectly cooked and arrive fresh."</p>
+                    <div class="customer">
+                        <img src="images/customer3.jpg" alt="Fatou D." loading="lazy">
+                        <span>Fatou D.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Order Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-form">
+                <h2 class="section-title">Place Your Order</h2>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="delivery">Delivery Option</label>
+                        <select id="delivery" name="delivery">
+                            <option value="pickup">Pickup</option>
+                            <option value="delivery">Delivery (+500 FCFA)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Order</label>
+                        <div id="order-summary">
+                            <p class="empty-order">No items added yet</p>
+                        </div>
+                        <p class="total">Total: <span id="order-total">0</span> FCFA</p>
+                    </div>
+                    
+                    <button type="submit" class="submit-order">Place Order</button>
+                </form>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+221 77 123 4567</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>orders@goldenyolk.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Market Street, Dakar</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Monday-Saturday: 9am-7pm</span>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-logo">
+                <a href="index.html">
+                    <span class="gold">Golden</span>Yolk
+                </a>
+                <p>Artisanal Scotch Eggs</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Order</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>123 Market Street<br>Dakar, Senegal</p>
+                <p>+221 77 123 4567</p>
+            </div>
+            
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <form id="newsletter-form">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Golden Yolk. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Items will be added here dynamically -->
+        </div>
+        <div class="cart-total">
+            <p>Total: <span>0</span> FCFA</p>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+      /**
+ * Scotch Egg Business Website - Main JavaScript
+ * Features: Mobile navigation, shopping cart, form validation, and animations
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // ========== Global Variables ==========
+  const cart = [];
+  let isCartOpen = false;
+
+  // ========== DOM Elements ==========
+  const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+  const primaryNav = document.querySelector('.primary-navigation');
+  const header = document.querySelector('.main-header');
+  const cartSidebar = document.querySelector('.cart-sidebar');
+  const cartOverlay = document.querySelector('.cart-overlay');
+  const closeCartBtn = document.querySelector('.close-cart');
+  const cartItemsContainer = document.querySelector('.cart-items');
+  const orderSummary = document.querySelector('#order-summary');
+  const orderTotal = document.querySelector('#order-total');
+  const orderForm = document.querySelector('#order-form');
+  const newsletterForm = document.querySelector('#newsletter-form');
+
+  // ========== Mobile Navigation ==========
+  function setupMobileNavigation() {
+    mobileNavToggle.addEventListener('click', () => {
+      const visibility = primaryNav.getAttribute('data-visible');
+      
+      if (visibility === "false") {
+        primaryNav.setAttribute('data-visible', "true");
+        mobileNavToggle.setAttribute('aria-expanded', "true");
+        document.body.style.overflow = 'hidden';
+      } else {
+        primaryNav.setAttribute('data-visible', "false");
+        mobileNavToggle.setAttribute('aria-expanded', "false");
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('.primary-navigation a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          primaryNav.setAttribute('data-visible', "false");
+          mobileNavToggle.setAttribute('aria-expanded', "false");
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  }
+
+  // ========== Header Scroll Effect ==========
+  function setupHeaderScroll() {
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 100);
+    });
+  }
+
+  // ========== Shopping Cart System ==========
+  function setupCartFunctionality() {
+    // Add to Cart buttons
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('add-to-cart')) {
+        addItemToCart(e.target);
+      } else if (e.target.classList.contains('cart-item-remove')) {
+        removeCartItem(e.target);
+      }
+    });
+
+    // Cart toggle
+    cartOverlay.addEventListener('click', toggleCart);
+    closeCartBtn.addEventListener('click', toggleCart);
+  }
+
+  function addItemToCart(button) {
+    const item = {
+      name: button.dataset.item,
+      price: button.dataset.price,
+      id: `${button.dataset.item}-${Date.now()}`
+    };
+
+    cart.push(item);
+    updateCartUI();
+    
+    // Visual feedback
+    button.textContent = 'Added!';
+    button.style.backgroundColor = 'var(--success-color)';
+    
+    setTimeout(() => {
+      button.textContent = 'Add to Order';
+      button.style.backgroundColor = 'var(--primary-color)';
+    }, 1500);
+
+    // Open cart if closed
+    if (!isCartOpen) toggleCart();
+  }
+
+  function removeCartItem(button) {
+    const itemId = button.dataset.id;
+    const itemIndex = cart.findIndex(item => item.id === itemId);
+    
+    if (itemIndex !== -1) {
+      cart.splice(itemIndex, 1);
+      updateCartUI();
+    }
+  }
+
+  function updateCartUI() {
+    updateCartItemsList();
+    updateOrderSummary();
+    updateCartTotal();
+  }
+
+  function updateCartItemsList() {
+    cartItemsContainer.innerHTML = '';
+    
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+      return;
+    }
+    
+    cart.forEach(item => {
+      const cartItemElement = document.createElement('div');
+      cartItemElement.classList.add('cart-item');
+      cartItemElement.innerHTML = `
+        <div class="cart-item-img">
+          <img src="images/${item.name.toLowerCase().replace(/\s+/g, '-')}-scotch-egg.jpg" alt="${item.name}" loading="lazy">
+        </div>
+        <div class="cart-item-details">
+          <h4 class="cart-item-title">${item.name}</h4>
+          <p class="cart-item-price">${item.price} FCFA</p>
+        </div>
+        <button class="cart-item-remove" data-id="${item.id}">&times;</button>
+      `;
+      cartItemsContainer.appendChild(cartItemElement);
+    });
+  }
+
+  function updateOrderSummary() {
+    orderSummary.innerHTML = '';
+    
+    if (cart.length === 0) {
+      orderSummary.innerHTML = '<p class="empty-order">No items added yet</p>';
+      return;
+    }
+    
+    const summaryList = document.createElement('ul');
+    summaryList.classList.add('order-items-list');
+    
+    cart.forEach(item => {
+      const listItem = document.createElement('li');
+      listItem.textContent = `${item.name} - ${item.price} FCFA`;
+      summaryList.appendChild(listItem);
+    });
+    
+    orderSummary.appendChild(summaryList);
+  }
+
+  function updateCartTotal() {
+    const total = cart.reduce((sum, item) => sum + parseInt(item.price), 0);
+    document.querySelectorAll('.cart-total span, #order-total').forEach(el => {
+      el.textContent = total;
+    });
+  }
+
+  function toggleCart() {
+    isCartOpen = !isCartOpen;
+    cartSidebar.classList.toggle('active', isCartOpen);
+    cartOverlay.classList.toggle('active', isCartOpen);
+    document.body.classList.toggle('no-scroll', isCartOpen);
+  }
+
+  // ========== Form Handling ==========
+  function setupForms() {
+    orderForm.addEventListener('submit', handleOrderSubmit);
+    newsletterForm.addEventListener('submit', handleNewsletterSubmit);
+  }
+
+  function handleOrderSubmit(e) {
+    e.preventDefault();
+    
+    if (cart.length === 0) {
+      showAlert('Please add items to your order first', 'error');
+      return;
+    }
+    
+    const formData = new FormData(orderForm);
+    const deliveryOption = formData.get('delivery');
+    const total = calculateOrderTotal(deliveryOption);
+    
+    // In a real app, you would send this to your backend
+    console.log('Order submitted:', {
+      customer: formData.get('name'),
+      phone: formData.get('phone'),
+      delivery: deliveryOption,
+      items: [...cart],
+      total: total
+    });
+    
+    showAlert('Order placed successfully! We will contact you shortly.', 'success');
+    orderForm.reset();
+    cart.length = 0;
+    updateCartUI();
+    toggleCart();
+  }
+
+  function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    const email = newsletterForm.querySelector('input').value;
+    
+    if (!validateEmail(email)) {
+      showAlert('Please enter a valid email address', 'error');
+      return;
+    }
+    
+    console.log('Newsletter subscription:', email);
+    showAlert(`Thank you for subscribing with ${email}!`, 'success');
+    newsletterForm.reset();
+  }
+
+  function calculateOrderTotal(deliveryOption) {
+    const subtotal = cart.reduce((sum, item) => sum + parseInt(item.price), 0);
+    return deliveryOption === 'delivery' ? subtotal + 500 : subtotal;
+  }
+
+  // ========== Utility Functions ==========
+  function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+  }
+
+  function showAlert(message, type) {
+    const alertBox = document.createElement('div');
+    alertBox.className = `alert ${type}`;
+    alertBox.textContent = message;
+    document.body.appendChild(alertBox);
+    
+    setTimeout(() => {
+      alertBox.classList.add('fade-out');
+      setTimeout(() => alertBox.remove(), 300);
+    }, 3000);
+  }
+
+  // ========== Animations ==========
+  function setupAnimations() {
+    const fadeElements = document.querySelectorAll('.menu-item, .testimonial, .about-content, .about-image');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    fadeElements.forEach(element => observer.observe(element));
+  }
+
+  // ========== Initialize Everything ==========
+  function init() {
+    setupMobileNavigation();
+    setupHeaderScroll();
+    setupCartFunctionality();
+    setupForms();
+    setupAnimations();
+    updateCartUI(); // Initialize empty cart
+  }
+
+  init();
+});
+    </script>
+</body>
+</html>
